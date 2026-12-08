@@ -14,6 +14,7 @@ lerna-debug.log*
 
 node_modules
 .wrangler
+.claude/worktrees/
 dist
 dist-ssr
 *.local
