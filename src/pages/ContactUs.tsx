@@ -71,7 +71,7 @@ const ContactUs = () => {
     }
   };
 
-  const contactSchema = {
+  const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
@@ -87,7 +87,7 @@ const ContactUs = () => {
         description="Get in touch with Zedral to request a demo, ask a technical question, or get support for your manufacturing intelligence platform."
         url="https://zedral.com/contact"
         keywords="contact Zedral, request Zedral demo, Operational Intelligence demo India, Operational Intelligence software demo, OEE improvement demo, Bottleneck Detection platform, Compliance Management demo, Industry 4.0 manufacturing India"
-        jsonLd={contactSchema}
+        jsonLd={breadcrumbSchema}
       />
       <Navbar />
 

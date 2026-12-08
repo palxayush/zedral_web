@@ -1,5 +1,30 @@
 # Deployment Guide
 
+## Cloudflare Pages
+
+[Production site](https://zedral.pages.dev/) · Project `zedral` · Branch `main`
+
+Use Node 24 or newer and installed Chrome. From PowerShell in the repository root, run
+
+```powershell
+$env:PUPPETEER_SKIP_CHROMIUM_DOWNLOAD = "true"
+$env:PUPPETEER_EXECUTABLE_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+$env:CLOUDFLARE_ACCOUNT_ID = "fa1beeddca875728565a061f30c4e6df"
+npm ci
+npx wrangler login --device --scopes account:read user:read pages:write
+npm run deploy:pages
+```
+
+Skip installation and login if dependencies and credentials are current.
+`npm run build:pages` runs Vite and react-snap, then removes the generated
+Apache configuration and top-level 404 from `dist` to enable the Pages SPA fallback.
+The app uses public Google Apps Script endpoints and keeps zedral.com as its canonical domain.
+No Vite environment variables are required by the current source.
+
+For automatic deployment, store a token limited to the target account with Cloudflare Pages Edit
+as the GitHub Actions secret `CLOUDFLARE_API_TOKEN`. The Pages workflow runs on pushes to
+`main` or by manual dispatch on that branch. The existing cPanel workflow runs independently.
+
 ## Pre-Deployment Checklist
 
 ### Required Updates
